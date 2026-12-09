@@ -1,27 +1,22 @@
 {
-  "name": "inneklemtedager-react-scripts",
-  "version": "0.1.0",
+  "name": "inneklemtedager",
+  "version": "2.0.0",
   "private": true,
-  "dependencies": {
-    "lodash": "^4.17.5",
-    "moment": "^2.20.1",
-    "prop-types": "^15.6.1",
-    "react": "^16.2.0",
-    "react-dom": "^16.2.0",
-    "react-facebook": "^4.2.1",
-    "react-redux": "^5.0.7",
-    "react-scripts": "1.1.1",
-    "react-scroll": "^1.7.7",
-    "redux": "^3.7.2",
-    "semantic-ui-css": "^2.3.0",
-    "semantic-ui-react": "^0.78.3",
-    "underscore": "^1.8.3",
-    "whatwg-fetch": "^2.0.3"
-  },
+  "type": "module",
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test --env=jsdom",
-    "eject": "react-scripts eject"
+    "dev": "vite",
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
   }
 }
