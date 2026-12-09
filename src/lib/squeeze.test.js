@@ -78,3 +78,36 @@ describe('computeYear', () => {
     expect(r.isOff(dn(2026, 4, 17))).toBe(false);
   });
 });
+
+describe('buildIcs', async () => {
+  const { buildIcs, FEEDS } = await import('./ics');
+  const { makeT } = await import('../i18n');
+  const t = makeT('no');
+  const stamp = new Date(Date.UTC(2026, 11, 9));
+
+  it('writes a valid calendar of squeezed days only, by default', () => {
+    const ics = buildIcs({ t, years: [2026], settings: { n: 1 }, include: { squeezed: true }, name: 'Test', stamp });
+    expect(ics.startsWith('BEGIN:VCALENDAR\r\n')).toBe(true);
+    expect(ics.endsWith('END:VCALENDAR\r\n')).toBe(true);
+    expect(ics).toContain('DTSTART;VALUE=DATE:20260515\r\nDTEND;VALUE=DATE:20260516');
+    expect(ics).toContain('SUMMARY:Inneklemt: 1 feriedag → 4 dager fri');
+    expect(ics).not.toContain('SUMMARY:Grunnlovsdag');
+    // every line is at most 75 octets
+    ics.split('\r\n').forEach((l) => expect(new TextEncoder().encode(l).length).toBeLessThanOrEqual(75));
+  });
+
+  it('adds holidays and long weekends when asked, once each across years', () => {
+    const ics = buildIcs({
+      t, years: [2026, 2027], settings: { n: 3 },
+      include: { squeezed: true, holidays: true, longWeekends: true }, name: 'Test', stamp,
+    });
+    expect(ics).toContain('SUMMARY:Grunnlovsdag og 2. pinsedag');
+    expect(ics).toContain('SUMMARY:Langhelg: Langfredag og 2. påskedag');
+    const uids = ics.match(/^UID:.*$/gm);
+    expect(new Set(uids).size).toBe(uids.length);
+  });
+
+  it('has ten feeds', () => {
+    expect(FEEDS.length).toBe(10);
+  });
+});

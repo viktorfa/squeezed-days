@@ -1,6 +1,16 @@
 {
   "hosting": {
     "public": "build",
+    "headers": [
+      {
+        "source": "/kalender/*.ics",
+        "headers": [
+          { "key": "Content-Type", "value": "text/calendar; charset=utf-8" },
+          { "key": "Cache-Control", "value": "public, max-age=3600" },
+          { "key": "Access-Control-Allow-Origin", "value": "*" }
+        ]
+      }
+    ],
     "rewrites": [
       {
         "source": "**",

@@ -214,6 +214,28 @@ ul { list-style: none; margin: 0; padding: 0; }
 .day.is-sel { outline: 2px solid var(--ink); outline-offset: 1px; }
 .month__info { margin-top: 8px; font-size: 12px; line-height: 1.35; background: rgba(29, 69, 137, 0.08); border-radius: 8px; padding: 6px 8px; }
 
+/* ---------- add to calendar ---------- */
+.h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.export { border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 20px; scroll-margin-top: 90px; }
+.export__head { display: flex; flex-direction: column; gap: 6px; }
+.export__include { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; padding-top: 6px; }
+.export__options { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.export__box {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 18px;
+  border-radius: 14px; background: rgba(255, 255, 255, 0.55); border: 1px solid var(--line);
+}
+.export__box .lh { flex: 1; }
+.export__url { display: flex; gap: 6px; width: 100%; }
+.export__url .date-input { flex: 1; max-width: none; min-width: 0; font-size: 13px; color: var(--muted); }
+.btn {
+  min-height: 44px; padding: 0 16px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap;
+  background: rgba(255, 255, 255, 0.8); color: var(--ink); border: 1px solid rgba(22, 25, 29, 0.12);
+}
+.btn:hover { background: #fff; color: var(--ink); }
+.btn--primary, .btn--primary:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
 .site-footer { border-top: 1px solid #e3dfd6; padding: 20px 32px; text-align: center; font-size: 13px; color: var(--muted); }
 
 /* ---------- tablet ---------- */
@@ -266,6 +288,10 @@ ul { list-style: none; margin: 0; padding: 0; }
   .list__sub { padding: 10px 14px; }
   .lw { grid-template-columns: 64px minmax(0, 1fr); gap: 10px; padding: 12px 14px; }
 
+  .export { padding: 16px; border-radius: 16px; gap: 16px; }
+  .export__include { flex-direction: column; align-items: stretch; gap: 2px; }
+  .export__options { grid-template-columns: minmax(0, 1fr); }
+  .export__box { padding: 14px; }
   .legend { gap: 8px 14px; font-size: 12px; }
   .months { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .month { border-radius: 12px; padding: 10px 8px; }

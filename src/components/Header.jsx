@@ -12,6 +12,7 @@ export default function Header({ t, year, setYear, lang, setLang }) {
           <a href="#muligheter">{t.navOpp}</a>
           <a href="#langhelger">{t.lw}</a>
           <a href="#kalender">{t.navCal}</a>
+          <a href="#eksport">{t.navExport}</a>
         </nav>
         <div className="header-controls">
           <div className="pill" role="group" aria-label={t.langLabel}>

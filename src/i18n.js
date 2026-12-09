@@ -22,7 +22,7 @@ const HOLIDAYS = {
 const STRINGS = {
   no: {
     brand: 'Inneklemte dager',
-    navOpp: 'Muligheter', lw: 'Langhelger', navCal: 'Kalender',
+    navOpp: 'Muligheter', lw: 'Langhelger', navCal: 'Kalender', navExport: 'Legg til i kalender',
     h1: 'Inneklemte dager i',
     intro: 'Finn dagene som ligger klemt mellom helger og helligdager, og se hvor lite ferie som skal til for lange fridager.',
     q: 'Hva regner du som inneklemt?', qSub: 'Antall arbeidsdager mellom to fridager',
@@ -48,11 +48,18 @@ const STRINGS = {
     monthsShort: ['jan', 'feb', 'mar', 'apr', 'mai', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'des'],
     weekdaysShort: ['søn', 'man', 'tir', 'ons', 'tor', 'fre', 'lør'],
     footer: 'Kildekode på',
+    icsSqueezed: 'Inneklemt', icsLongWeekend: 'Langhelg',
+    calTitle: 'Legg til i kalenderen',
+    calIntro: 'Få dagene rett inn i Google Kalender, Apple Kalender eller Outlook.',
+    calInclude: 'Ta med:', calSq: 'Inneklemte dager', calHol: 'Helligdager', calLw: 'Langhelger',
+    calDlTitle: 'Last ned', calDlNote: 'Bruker alle innstillingene dine, også turnus og egne fridager. Filen endrer seg ikke, så last ned på nytt hvis du endrer noe.',
+    calSubTitle: 'Abonner', calCopy: 'Kopier lenke', calCopied: 'Kopiert', calOther: 'Apple Kalender og andre',
+    calNothing: 'Velg minst én ting å ta med.',
     and: ' og ',
   },
   en: {
     brand: 'Bridge days',
-    navOpp: 'Opportunities', lw: 'Long weekends', navCal: 'Calendar',
+    navOpp: 'Opportunities', lw: 'Long weekends', navCal: 'Calendar', navExport: 'Add to calendar',
     h1: 'Bridge days in',
     intro: 'Find the workdays squeezed between weekends and public holidays, and see how little leave it takes to get long breaks.',
     q: 'What counts as a bridge day for you?', qSub: 'Number of workdays between two days off',
@@ -78,6 +85,13 @@ const STRINGS = {
     monthsShort: ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'],
     weekdaysShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
     footer: 'Source code on',
+    icsSqueezed: 'Bridge day', icsLongWeekend: 'Long weekend',
+    calTitle: 'Add to your calendar',
+    calIntro: 'Get the days straight into Google Calendar, Apple Calendar or Outlook.',
+    calInclude: 'Include:', calSq: 'Bridge days', calHol: 'Public holidays', calLw: 'Long weekends',
+    calDlTitle: 'Download', calDlNote: "Uses all your settings, shift pattern and extra days off included. The file doesn't change, so download it again if you change anything.",
+    calSubTitle: 'Subscribe', calCopy: 'Copy link', calCopied: 'Copied', calOther: 'Apple Calendar and others',
+    calNothing: 'Pick at least one thing to include.',
     and: ' and ',
   },
 };
@@ -111,6 +125,13 @@ export function makeT(lang) {
     holidayList,
     daysOfLeave: (k) => (en ? plural(k, ' day of leave', ' days of leave') : plural(k, ' feriedag', ' feriedager')),
     daysOff: (k) => k + (en ? ' days off' : ' dager fri'),
+    calDlButton: (y) => (en ? `Download ${y} (.ics)` : `Last ned ${y} (.ics)`),
+    calName: (n) => (en ? `Bridge days (${n} ${n === 1 ? 'day' : 'days'})` : `Inneklemte dager (${n} ${n === 1 ? 'dag' : 'dager'})`),
+    calSubNote: (n, hol, custom) =>
+      (en
+        ? `Updates by itself every year. Uses your choice of ${n} ${n === 1 ? 'day' : 'days'}${hol ? ', with public holidays' : ''}, and regular weekends.`
+        : `Oppdateres av seg selv, år etter år. Bruker valget ditt på ${n} ${n === 1 ? 'dag' : 'dager'}${hol ? ', med helligdager' : ''}, og vanlige helger.`) +
+      (custom ? (en ? ' Shift patterns and extra days off are only in the download.' : ' Turnus og egne fridager kommer bare med i nedlastingen.') : ''),
     offSpan: (a, b) => (en ? 'Off ' : 'Fri ') + fmt(a) + ' – ' + fmt(b),
     offRange: (a, b) => (en ? 'Off ' : 'Fri ') + range(a, b),
     optSub: (v) => (en ? (v === 1 ? 'day' : 'days') : v === 1 ? 'dag' : 'dager'),

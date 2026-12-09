@@ -9,6 +9,7 @@ import ShiftPanel from './components/ShiftPanel';
 import Opportunities from './components/Opportunities';
 import LongWeekends from './components/LongWeekends';
 import YearCalendar from './components/YearCalendar';
+import CalendarExport from './components/CalendarExport';
 
 const browserLang = () =>
   typeof navigator !== 'undefined' && /^(nb|nn|no)\b/i.test(navigator.language || 'nb') ? 'no' : 'en';
@@ -29,6 +30,9 @@ export default function App() {
     tStart: mondayOf(dn(parts(today).y, 0, 4)),
     tPat: DEFAULT_PATTERN,
     tHol: true,
+    calSq: true,
+    calHol: false,
+    calLw: false,
   });
   const t = makeT(s.lang);
 
@@ -67,6 +71,8 @@ export default function App() {
         </section>
 
         <YearCalendar t={t} year={year} data={data} shift={shift} sel={sel} setSel={setSel} />
+
+        <CalendarExport t={t} s={s} set={set} year={year} shift={shift} />
       </main>
       <footer className="site-footer">
         © inneklemtedager.no · {t.footer} <a href="https://github.com/viktorfa/squeezed-days">GitHub</a>
